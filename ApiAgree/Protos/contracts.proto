@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package apiagree;
+
+option csharp_namespace = "ApiAgree.Grpc";
+
+service Contracts {
+
+	rpc CreateContract(CreateContractRequest)
+		returns (ContractResponse);
+
+	rpc GetContracts(GetContractsRequest)
+		returns (GetContractsResponse);
+}
+
+message CreateContractRequest {
+	string service_name = 1;
+	string title = 2;
+	string method = 3;
+	string path = 4;
+	string description = 5;
+	string request_json = 6;
+	string response_json = 7;
+}
+
+message ContractResponse {
+	int32 id = 1;
+	string title = 2;
+	string method = 3;
+	string path = 4;
+	string status = 5;
+}
+
+message GetContractsRequest {}
+
+message GetContractsResponse {
+	repeated ContractResponse contracts = 1;
+}
